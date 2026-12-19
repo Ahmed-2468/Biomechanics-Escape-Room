@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Biomechanics Escape Room</title>
-<meta name="claude:search" content="A team-based escape room quiz game about biomechanics and gait analysis with five themed rooms and 184 multiple-choice questions. Teams are created, each question has a 45-second timer, and a final ranking appears after all teams finish. Looks like a dark dungeon-style quiz game.">
+<title>BIOMOTION RUSH</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4551d'/%3E%3Cpath d='M22 10 L34 32 L26 56' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='18' cy='9' r='4' fill='white'/%3E%3Ccircle cx='26' cy='9' r='4' fill='white'/%3E%3Ccircle cx='22' cy='57' r='4' fill='white'/%3E%3Ccircle cx='30' cy='57' r='4' fill='white'/%3E%3Ccircle cx='34' cy='32' r='10' fill='%23b4551d' stroke='white' stroke-width='4'/%3E%3Ccircle cx='34' cy='30' r='2.6' fill='white'/%3E%3Cpath d='M34 31 L34 37' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M48 16 Q60 32 48 48 M48 48 L52 43 M48 48 L43 46' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<meta name="claude:search" content="BIOMOTION RUSH is a team-based escape room quiz game about biomechanics and gait analysis with five themed rooms and 184 questions. Players join a team with their name, play on their own phone with a 45-second timer per question, and a team ranking collects everyone's results. Dark dungeon-style quiz game.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f1ea;--card:#fff;--ink:#1d1b16;--mut:#6b665a;--acc:#b4551d;--acc2:#2d6a4f;--bad:#b3261e;--bd:#ddd6c6;color-scheme:light}
@@ -48,37 +49,48 @@ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd)}
 .c{text-align:center}
 .hide{display:none}
 label{display:block;font-weight:600;margin:12px 0 6px}
+textarea{font:inherit;font-size:.85rem;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);width:100%;min-height:90px;word-break:break-all}
+.teams li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.teams li.me{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.note{font-size:.9rem;color:var(--mut);margin:8px 0}
+a.btn{display:inline-block;text-decoration:none;border-radius:10px;border:1px solid var(--bd);padding:11px 16px;color:var(--ink);background:var(--card)}
+.gap{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+h3{font-size:1rem;margin:16px 0 6px}
 </style>
 </head>
 <body>
 <main>
-<h1>🔐 Biomechanics Escape Room</h1>
-<p class="sub">5 rooms · Gait &amp; Biomechanics · Answer correctly to unlock each door</p>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:4px"><svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-label="BIOMOTION RUSH logo"><rect width="64" height="64" rx="14" fill="#b4551d"/><path d="M22 10 L34 32 L26 56" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="18" cy="9" r="4" fill="#fff"/><circle cx="26" cy="9" r="4" fill="#fff"/><circle cx="22" cy="57" r="4" fill="#fff"/><circle cx="30" cy="57" r="4" fill="#fff"/><circle cx="34" cy="32" r="10" fill="#b4551d" stroke="#fff" stroke-width="4"/><circle cx="34" cy="30" r="2.6" fill="#fff"/><path d="M34 31 L34 37" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M48 16 Q60 32 48 48 M48 48 L52 43 M48 48 L43 46" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><h1 style="margin:0">BIOMOTION RUSH</h1></div>
+<p class="sub">5 rooms · Gait &amp; Biomechanics · Play with your team, from your own phone</p>
 
 <section id="lobby">
   <div class="card">
-    <h2>1. Create your teams</h2>
-    <div class="row"><input id="tname" maxlength="24" placeholder="Team name"><button class="p" id="addTeam">Create Team</button></div>
+    <h2>1. Your team</h2>
+    <label for="pname" style="margin-top:0">Your name</label>
+    <input id="pname" maxlength="24" placeholder="e.g. Ahmed">
+    <label for="tname">Team name</label>
+    <div class="row"><input id="tname" maxlength="24" placeholder="e.g. Gait Squad"><button class="p" id="addTeam">Create Team</button></div>
     <ul class="teams" id="teamList"></ul>
-    <p class="sub" id="teamHint" style="margin:10px 0 0">Add at least one team to start.</p>
+    <p class="note" id="teamHint">Teammates: type the exact same team name on their own phone (or tap the team in the list when it appears) so everyone ends up in one team.</p>
   </div>
   <div class="card">
-    <h2>2. Game length</h2>
-    <label for="perRoom" style="margin-top:0">Questions per room</label>
+    <h2>2. Game settings</h2>
+    <label for="gcode" style="margin-top:0">Game code (same for the whole class)</label>
+    <input id="gcode" maxlength="12" value="BIO2">
+    <label for="perRoom">Questions per room</label>
     <select id="perRoom"><option value="8">8 (quick)</option><option value="12" selected>12</option><option value="20">20</option><option value="999">All questions in the room</option></select>
-    <p class="sub" style="margin:8px 0 0">Questions are mixed from all sub-topics of each room. The pool holds all 184 questions.</p>
+    <p class="note">Everyone with the same game code and number of questions gets the same questions, so the ranking is fair.</p>
   </div>
   <div class="card">
     <h2>How to play</h2>
     <ul class="rules">
-      <li>Each team goes through the 5 rooms in order.</li>
+      <li>Go through the 5 rooms in order. Every question is a locked door.</li>
       <li>You have <b>45 seconds</b> per question.</li>
-      <li>Correct answer: <b>100 points</b> + 2 points for every second left.</li>
-      <li>Wrong answer or timeout: the door stays locked (0 points).</li>
+      <li>Correct: <b>100 points</b> + 2 points for every second left. Wrong or timeout: 0.</li>
       <li>You escape a room by answering at least 60% correctly.</li>
-      <li>When all teams finish, the final ranking appears.</li>
+      <li>At the end, your result joins your team’s score in the ranking (team score = average of its members).</li>
     </ul>
-    <button class="p" id="startBtn" disabled>Start Game</button>
+    <div class="gap"><button class="p" id="startBtn" disabled>Start Game</button><button id="toRank">View ranking</button></div>
   </div>
 </section>
 
@@ -117,11 +129,32 @@ label{display:block;font-weight:600;margin:12px 0 6px}
 
 <section id="final" class="hide">
   <div class="card">
+    <div class="big">🏁</div>
+    <h2 class="c" id="fTitle"></h2>
+    <p class="sub c" id="fText"></p>
+    <p class="note" id="fSync"></p>
+    <label for="fCode" style="margin-top:6px">Your result code</label>
+    <textarea id="fCode" readonly></textarea>
+    <div class="gap"><button id="copyBtn">Copy code</button><a class="btn" id="waBtn" target="_blank" rel="noopener">Send on WhatsApp</a><button class="p" id="fRank">View ranking</button></div>
+    <p class="note">If live sync isn’t available on your phone, send this code to the person collecting results. They paste all codes in the ranking page.</p>
+  </div>
+</section>
+
+<section id="rank" class="hide">
+  <div class="card">
     <div class="big">🏆</div>
-    <h2 class="c">Final Ranking</h2>
-    <div class="wrap"><table><thead><tr><th>#</th><th>Team</th><th>Rooms escaped</th><th>Correct</th><th>Score</th><th>Time</th></tr></thead><tbody id="rank"></tbody></table></div>
-    <p class="sub" style="margin-top:12px">Ranked by score. Ties are broken by the shortest total time.</p>
-    <div class="row"><button class="p" id="again">Play again (same teams)</button><button id="reset">New teams</button></div>
+    <h2 class="c">Ranking</h2>
+    <label for="gsel" style="margin-top:0">Game</label>
+    <select id="gsel"></select>
+    <p class="note" id="rSrc"></p>
+    <h3>Teams</h3>
+    <div class="wrap"><table><thead><tr><th>#</th><th>Team</th><th>Members</th><th>Avg score</th><th>Avg time</th></tr></thead><tbody id="tRank"></tbody></table></div>
+    <h3>Players</h3>
+    <div class="wrap"><table><thead><tr><th>#</th><th>Player</th><th>Team</th><th>Rooms</th><th>Score</th><th>Time</th></tr></thead><tbody id="pRank"></tbody></table></div>
+    <p class="note">Ranked by score. Ties are broken by the shortest time.</p>
+    <h3>Add result codes</h3>
+    <textarea id="paste" placeholder="Paste result codes here, one per line"></textarea>
+    <div class="gap"><button class="p" id="addCodes">Add to ranking</button><button id="rBack">Back</button></div>
   </div>
 </section>
 </main>
@@ -129,67 +162,90 @@ label{display:block;font-weight:600;margin:12px 0 6px}
 <script>
 var DATA={"rooms": [{"name": "Biomechanics in Work, Law & Mobility", "subs": ["Occupational Biomechanics", "Forensic Biomechanics", "Mobility Assessment"]}, {"name": "The Fundamentals of Human Walking", "subs": ["Gait", "Walking (Ambulation)", "Prerequisites of Normal Gait"]}, {"name": "Understanding Human Movement", "subs": ["Five Main Tasks for Walking Gait", "Analysis of Movement", "Applications of Human Motion Analysis"]}, {"name": "Gait Analysis: Methods & Clinical Applications", "subs": ["Qualitative vs Quantitative Movement Analysis", "Gait Analysis", "Reasons for Performing Gait Analysis"]}, {"name": "The Gait Cycle: Phases & Mechanics", "subs": ["Gait Cycle (GC)", "Functional Phases of the Gait Cycle", "Gait Cycle Characteristics"]}], "qs": [[0, 0, "What is the main focus of occupational biomechanics?", ["Providing a safer working environment", "Studying digestion", "Treating infections", "Improving vision"], 0], [0, 0, "Ergonomics is mainly concerned with:", ["Increasing fatigue", "Making the working environment safer", "Reducing joint motion", "Studying blood composition"], 1], [0, 0, "Which of the following is an example of safety equipment mentioned in the lecture?", ["Helmet", "Shin guards", "Footwear", "All of the above"], 3], [0, 0, "Biomechanists help reduce occupational injuries by:", ["Evaluating working performance", "Increasing work hours", "Avoiding movement analysis", "Reducing muscle strength"], 0], [0, 0, "Work-related musculoskeletal injuries are associated with:", ["Work environments and occupational activities", "Food intake only", "Respiratory infections", "Vision problems"], 0], [0, 0, "Biomechanists evaluate working performance to:", ["Develop optimal environments", "Increase physical stress", "Prevent all movement", "Decrease worker safety"], 0], [0, 0, "The development of mechanically efficient tools aims to:", ["Improve work efficiency and safety", "Increase occupational injuries", "Reduce worker performance", "Prevent all joint movement"], 0], [0, 0, "During robotic-assisted surgery, biomechanists may measure:", ["Joint ROM and muscle activation", "Blood glucose only", "Body temperature only", "Hearing acuity"], 0], [0, 0, "In the surgical example, the biomechanists assess the surgeon's:", ["Upper extremities", "Lower extremities only", "Eyes only", "Digestive system"], 0], [0, 0, "Occupational biomechanics contributes to:", ["Industrial design and safety", "Food preparation", "Genetic testing", "Respiratory diagnosis"], 0], [0, 1, "Forensic biomechanics is mainly related to:", ["Legal situations", "Sports training only", "Nutrition", "Respiratory therapy"], 0], [0, 1, "Forensic biomechanists are invited to:", ["Analyze evidence", "Perform surgery", "Prescribe medication", "Design diets"], 0], [0, 1, "One role of forensic biomechanists is to facilitate decisions of the:", ["Jury", "Pharmacist", "Dietitian", "Athletic coach"], 0], [0, 1, "Forensic biomechanics helps clarify important issues in:", ["Legal cases", "Food science", "Cardiology only", "Dentistry only"], 0], [0, 1, "Forensic biomechanics is an application of biomechanics in:", ["Legal investigations", "Nutrition clinics", "Drug manufacturing", "Eye examinations"], 0], [0, 1, "Which activity best describes forensic biomechanical work?", ["Analyzing evidence in legal situations", "Measuring blood glucose", "Prescribing exercise only", "Testing hearing"], 0], [0, 1, "Biomechanical findings may help the jury by:", ["Clarifying issues relevant to a case", "Replacing all legal procedures", "Diagnosing infections", "Measuring dietary intake"], 0], [0, 1, "Forensic biomechanists may provide professional analysis to:", ["Support understanding of evidence", "Treat musculoskeletal injuries directly", "Improve aerobic capacity", "Design footwear"], 0], [0, 1, "Which is the best description of forensic biomechanics?", ["Biomechanics applied to questions arising in legal situations", "Study of walking speed only", "Study of muscle growth", "Study of occupational ergonomics only"], 0], [0, 1, "The main context for forensic biomechanics is:", ["Legal decision-making", "Daily living activities", "Cardiac rehabilitation", "Sports conditioning"], 0], [0, 2, "Mobility is the ability to:", ["Move one's body through space", "Maintain body temperature", "Produce hormones", "Digest food"], 0], [0, 2, "The most common manifestation of mobility is:", ["Walking", "Sleeping", "Eating", "Speaking"], 0], [0, 2, "Mobility capacity can range from:", ["Rolling over in bed to running a marathon", "Sitting to eating only", "Breathing to speaking", "Sleeping to reading"], 0], [0, 2, "Indicators of mobility capacity can be obtained from:", ["Self-report", "Professional assessment", "Observed performance", "All of the above"], 3], [0, 2, "Self-report measures commonly include items related to:", ["Transfers, walking, and stair climbing", "Blood pressure and pulse only", "Vision and hearing only", "Body temperature"], 0], [0, 2, "Self-report measures represent:", ["The person's perspective", "The therapist's perspective only", "Laboratory results only", "The employer's perspective"], 0], [0, 2, "A combined mobility scale may be difficult to interpret because:", ["Items may have different degrees of difficulty", "All items are identical", "Mobility cannot be measured", "Walking is excluded"], 0], [0, 2, "Which is an example of a mobility activity?", ["Rolling over in bed", "Running a marathon", "Walking a tightrope", "All of the above"], 3], [0, 2, "Mobility assessment may involve:", ["Observed performance", "Self-report", "Professional assessment", "All of the above"], 3], [0, 2, "Mobility is:", ["Limited to walking", "The ability to move the body through space", "Limited to running", "Only the ability to stand"], 1], [1, 0, "Gait can be defined as:", ["Any method of locomotion characterized by loading and unloading of the limbs", "Movement of the arms only", "Static standing", "Sleeping position"], 0], [1, 0, "Which activity is included in the lecture's definition of gait?", ["Running", "Hopping", "Cycling", "All of the above"], 3], [1, 0, "The most frequently used gait is:", ["Swimming", "Walking", "Hopping", "Skipping"], 1], [1, 0, "Walking provides:", ["Independence", "Immobility", "Muscle paralysis", "Dependence"], 0], [1, 0, "Walking is used for many activities of:", ["Daily living", "Sleeping", "Digestion", "Blood production"], 0], [1, 0, "ADLs stands for:", ["Activities of Daily Living", "Automatic Daily Locomotion", "Active Dynamic Loading", "Anatomical Daily Limitation"], 0], [1, 0, "Walking also facilitates:", ["Social activities", "Immobility", "Muscle paralysis", "Loss of balance"], 0], [1, 0, "Walking is required in:", ["Many occupations", "Sleeping only", "Eating only", "Resting only"], 0], [1, 0, "Gait is characterized by periods of:", ["Loading and unloading of the limbs", "Muscle relaxation only", "Static contraction only", "Complete immobility"], 0], [1, 0, "Which statement is correct?", ["Gait includes walking only", "Gait includes different methods of locomotion", "Gait excludes running", "Gait excludes cycling"], 1], [1, 1, "Walking serves an individual's basic need to:", ["Move from place to place", "Maintain body temperature", "Digest food", "Produce hormones"], 0], [1, 1, "Ideally, walking should be performed:", ["Efficiently and safely", "With maximum energy expenditure", "Without balance", "Only slowly"], 0], [1, 1, "Efficient walking helps minimize:", ["Fatigue", "Independence", "Coordination", "Stability"], 0], [1, 1, "Safe walking helps prevent:", ["Falls and associated injuries", "Normal movement", "Muscle activation", "Joint mobility"], 0], [1, 1, "Habitual bipedal locomotion requires the:", ["Central nervous system", "Digestive system only", "Urinary system", "Endocrine system only"], 0], [1, 1, "Translatory progression of the body is produced by:", ["Coordinated, rotatory movements of body segments", "Static positioning", "Arm movement only", "Head movement only"], 0], [1, 1, "Alternating movements of the lower extremities help:", ["Support and carry the head, arms, and trunk", "Stop forward progression", "Prevent balance", "Reduce coordination"], 0], [1, 1, "The head, arms, and trunk together constitute approximately:", ["25% of total body weight", "50% of total body weight", "75% of total body weight", "100% of total body weight"], 2], [1, 1, "The head and arms contribute approximately:", ["10%", "25%", "50%", "75%"], 1], [1, 1, "The trunk contributes approximately:", ["25%", "40%", "50%", "75%"], 2], [1, 1, "Walking acts as a locomotive mechanism through:", ["Rhythmic movements of the lower extremities", "Static contraction of the arms", "Head movement only", "Immobility of the trunk"], 0], [1, 1, "The main result of the locomotive mechanism is:", ["Forward progression of the body", "Backward movement only", "Loss of balance", "Static standing"], 0], [1, 1, "Walking should require:", ["Minimal energy expenditure", "Maximum energy expenditure", "No muscle activity", "No coordination"], 0], [1, 2, "Which of the following is a prerequisite of normal gait?", ["Stability and posture", "Muscle strength", "Proprioception", "All of the above"], 3], [1, 2, "ROM stands for:", ["Rate of Movement", "Range of Motion", "Rotation of Muscles", "Range of Muscle"], 1], [1, 2, "Which combination is important for normal gait?", ["Muscle strength, tone, and coordinated motor control", "Digestion and appetite", "Blood glucose and temperature", "Hearing and smell only"], 0], [1, 2, "Proprioception contributes to awareness of:", ["Body position and movement", "Food taste", "Blood pressure only", "Body temperature"], 0], [1, 2, "Which sensory function contributes to normal gait?", ["Vision", "Cognition", "Proprioception", "All of the above"], 3], [1, 2, "Aerobic capacity is considered:", ["A prerequisite of normal gait", "Unrelated to walking", "A type of joint movement", "A cause of all gait disorders"], 0], [1, 2, "Coordinated motor control is necessary to:", ["Coordinate body movements during walking", "Stop all muscle activity", "Prevent forward progression", "Decrease proprioception"], 0], [1, 2, "Normal gait requires adequate:", ["Range of motion", "Muscle strength", "Stability", "All of the above"], 3], [1, 2, "Which is NOT listed as a prerequisite of normal gait?", ["Vision", "Cognition", "Proprioception", "Blood glucose level"], 3], [1, 2, "Normal gait depends on:", ["Motor and sensory factors", "Muscle strength only", "Vision only", "Aerobic capacity only"], 0], [2, 0, "How many main tasks are required for walking gait?", ["Two", "Three", "Five", "Eight"], 2], [2, 0, "Maintenance of support aims to prevent:", ["Collapse of the lower limb", "Forward progression", "Muscle activation", "Foot contact"], 0], [2, 0, "Maintenance of support involves supporting the:", ["Head, arms, and trunk", "Feet only", "Upper limbs only", "Neck only"], 0], [2, 0, "Maintenance of upright posture is important for:", ["Balance of the body", "Increasing fatigue", "Preventing movement", "Reducing muscle tone"], 0], [2, 0, "Control of foot trajectory aims to achieve:", ["Safe ground clearance and gentle landing", "Static foot placement only", "Increased friction", "Prevention of swing phase"], 0], [2, 0, "Safe ground clearance means:", ["Avoiding the foot catching the ground during advancement", "Keeping the foot fixed on the ground", "Increasing foot friction", "Preventing toe-off"], 0], [2, 0, "Generation of mechanical energy helps to:", ["Maintain or increase forward velocity", "Stop body progression", "Eliminate muscle activity", "Prevent movement"], 0], [2, 0, "Absorption of mechanical energy is important for:", ["Shock absorption and stability", "Increasing body collapse", "Preventing balance", "Increasing impact"], 0], [2, 0, "Which task helps decrease the forward velocity of the body?", ["Absorption of mechanical energy", "Foot trajectory control", "Maintenance of posture only", "Limb advancement"], 0], [2, 0, "Which task helps maintain the body's upright position?", ["Maintenance of upright posture and balance", "Shock absorption only", "Toe-off only", "Limb advancement only"], 0], [2, 0, "Which task is directly related to preventing lower-limb collapse?", ["Maintenance of support", "Foot trajectory control", "Energy generation", "Shock absorption"], 0], [2, 0, "The generation of mechanical energy is used to:", ["Maintain or increase forward velocity", "Stop walking completely", "Decrease all muscle activity", "Prevent balance"], 0], [2, 1, "Human motion analysis is the systematic study of:", ["Human motion", "Blood circulation", "Digestion", "Respiration"], 0], [2, 1, "Human motion analysis is performed by:", ["Careful observation augmented by instrumentation", "Blood testing only", "X-ray examination only", "Observation of posture only"], 0], [2, 1, "Instrumentation is used to measure:", ["Body movements", "Body mechanics", "Muscle activity", "All of the above"], 3], [2, 1, "The main aim of human motion analysis is to gather:", ["Quantitative information about body mechanics", "Dietary information", "Genetic information", "Blood composition"], 0], [2, 1, "Human motion analysis studies the mechanics of the:", ["Musculoskeletal system", "Digestive system", "Urinary system", "Endocrine system"], 0], [2, 1, "Information is gathered during execution of a:", ["Motor task", "Meal", "Sleep period only", "Blood test"], 0], [2, 1, "Gait analysis is considered:", ["A special branch of human motion analysis", "A type of blood analysis", "A cardiac examination", "A respiratory assessment"], 0], [2, 1, "Gait analysis is specifically concerned with studying:", ["Human walking", "Hand movements only", "Eye movements", "Digestion"], 0], [2, 1, "Gait analysis helps assess people with conditions affecting their ability to:", ["Walk", "Hear", "Digest", "Breathe"], 0], [2, 1, "Human motion analysis can be used to:", ["Assess movement", "Plan treatment", "Evaluate motor performance", "All of the above"], 3], [2, 2, "Human motion analysis is useful in:", ["Medicine", "Ergonomics", "Sports", "All of the above"], 3], [2, 2, "Human motion analysis can identify deviations from:", ["Normal movement", "Normal digestion", "Normal blood composition", "Normal respiration"], 0], [2, 2, "Movement deviations can be identified through altered:", ["Kinematic patterns", "Kinetic patterns", "EMG patterns", "All of the above"], 3], [2, 2, "EMG stands for:", ["Electromyography", "Electrocardiography", "Echocardiography", "Electrogastrography"], 0], [2, 2, "Human motion analysis can help evaluate patients with:", ["Cerebral palsy", "Stroke", "Knee osteoarthritis", "All of the above"], 3], [2, 2, "Which condition is also mentioned in the lecture?", ["Diabetes mellitus", "Spinal cord injury", "Cerebral palsy", "All of the above"], 3], [2, 2, "Human motion analysis can help with:", ["Treatment planning", "Treatment evaluation", "Both A and B", "Neither A nor B"], 2], [2, 2, "In assistive technology, human motion analysis is used in:", ["Prosthetics", "Orthotics", "Both A and B", "Neither A nor B"], 2], [2, 2, "In sports science, movement analysis helps to:", ["Optimize athletic performance", "Identify sports injuries", "Identify posture-related problems", "All of the above"], 3], [2, 2, "Gait analysis results can be used for:", ["Surgical planning", "Evaluation of pathological conditions", "Development of treatment regimens", "All of the above"], 3], [2, 2, "Gait analysis may alter recommendations for:", ["Surgical intervention", "Food intake only", "Respiratory therapy only", "Blood transfusion"], 0], [2, 2, "Human motion analysis may ultimately help to:", ["Reduce the amount of surgery", "Increase unnecessary surgery", "Prevent rehabilitation", "Stop all joint movement"], 0], [3, 0, "Movement analysis can be performed:", ["Qualitatively only", "Quantitatively only", "Qualitatively or quantitatively", "Neither"], 2], [3, 0, "Qualitative analysis is mainly based on:", ["Biology (anatomy and physiology)", "Mechanics only", "Numerical measurements", "Laboratory values"], 0], [3, 0, "Quantitative analysis is mainly based on:", ["Biology only", "Mechanics", "Personal opinions", "Visual descriptions only"], 1], [3, 0, "Which type of analysis is commonly performed in daily observation?", ["Qualitative", "Quantitative", "Both always require instruments", "Neither"], 0], [3, 0, "Which type of analysis provides precise measurements?", ["Qualitative", "Quantitative", "Descriptive only", "Subjective only"], 1], [3, 0, "Which is an example of qualitative analysis?", ["The movement is good or bad", "5 meters", "4 seconds", "11 kg"], 0], [3, 0, "Which is an example of quantitative analysis?", ["The movement is heavy", "The movement is poor", "5 meters", "The movement is long"], 2], [3, 0, "Qualitative analysis is:", ["Numerical", "Non-numerical", "Always mechanical", "Always instrumental"], 1], [3, 0, "Quantitative analysis is:", ["Non-numerical", "Numerical", "Based on opinions only", "Descriptive only"], 1], [3, 0, "Qualitative analysis requires:", ["No instrumentation", "Complex instruments always", "Numerical measurements", "Mechanical sensors only"], 0], [3, 0, "Quantitative analysis:", ["Requires instrumentation", "Requires no instrumentation", "Depends only on opinions", "Is always non-numerical"], 0], [3, 0, "Which type of analysis is more precise?", ["Qualitative", "Quantitative", "Both are always identical", "Neither"], 1], [3, 1, "Gait analysis is the scientific investigation of:", ["Human locomotion", "Digestion", "Blood circulation", "Hearing"], 0], [3, 1, "Gait analysis includes recording and interpreting:", ["Biomechanical measurements of gait", "Dietary intake", "Blood tests only", "Visual acuity"], 0], [3, 1, "Biomechanical gait measurements help understand the effects of:", ["Disease and dysfunction", "Food preferences", "Sleep patterns", "Hearing loss"], 0], [3, 1, "Gait analysis is a specialized medical technology used to evaluate patients with:", ["Complex walking problems", "Digestive problems", "Skin conditions", "Hearing problems"], 0], [3, 1, "Which patient group is given as an example for specialized gait analysis?", ["Children with cerebral palsy", "People with common colds", "People with dental pain", "People with food allergies"], 0], [3, 1, "Gait analysis is a systematic way of identifying:", ["Variations in gait pattern", "Changes in blood type", "Changes in vision only", "Dietary deficiencies"], 0], [3, 1, "Identifying gait variations helps determine:", ["Their associated reasons and effects on the person", "The person's food preferences", "Blood group", "Hearing ability"], 0], [3, 1, "Gait analysis helps understand disability during:", ["Locomotion", "Digestion", "Sleep", "Speech only"], 0], [3, 1, "Which statement best describes gait analysis?", ["Recording and interpreting biomechanical gait measurements", "Measuring body temperature only", "Testing muscle size only", "Observing sitting posture only"], 0], [3, 1, "Gait analysis focuses on:", ["Walking patterns and their biomechanical features", "Cardiac rhythm only", "Respiratory rate only", "Food intake"], 0], [3, 2, "Which is a reason for performing gait analysis?", ["Determine gait functionalities and irregularities", "Measure dietary intake", "Assess hearing", "Measure blood type"], 0], [3, 2, "Gait analysis helps select:", ["Better treatment for patients", "Food supplements only", "Clothing size", "Visual aids only"], 0], [3, 2, "Gait enhancement facilities are intended to:", ["Improve gait", "Prevent all movement", "Increase gait abnormalities", "Reduce balance"], 0], [3, 2, "Gait analysis can monitor:", ["Progress after an intervention", "Hair growth", "Food intake", "Hearing ability"], 0], [3, 2, "Gait analysis may help predict the outcome of:", ["An intervention", "A meal", "A sleep cycle", "A blood group test"], 0], [3, 2, "Gait analysis can evaluate the effect of:", ["Rehabilitation interventions", "Food preparation", "Hearing aids only", "Eye color"], 0], [3, 2, "Which is NOT a stated reason for gait analysis?", ["Monitoring rehabilitation progress", "Selecting treatment", "Classifying gait irregularities", "Measuring food preference"], 3], [3, 2, "Gait analysis can determine gait:", ["Functionalities and irregularities", "Blood type and glucose", "Vision and hearing", "Digestion and absorption"], 0], [3, 2, "Why is monitoring progress important?", ["To evaluate the outcome of an intervention", "To prevent treatment", "To stop walking", "To increase fatigue"], 0], [3, 2, "Gait analysis is useful during rehabilitation because it can:", ["Evaluate intervention effects", "Replace all rehabilitation", "Prevent patient assessment", "Measure only body weight"], 0], [4, 0, "The fundamental unit of walking is the:", ["Gait cycle", "Single swing phase", "Toe-off", "Step width"], 0], [4, 0, "The gait cycle usually starts at:", ["Initial contact of one foot", "Mid swing", "Toe-off", "Terminal stance"], 0], [4, 0, "The gait cycle ends at:", ["The next initial contact of the same foot", "Initial contact of the opposite foot", "Mid stance", "Toe-off"], 0], [4, 0, "A gait cycle consists of how many main phases?", ["One", "Two", "Three", "Five"], 1], [4, 0, "The two main phases of the gait cycle are:", ["Stance and swing", "Loading and unloading only", "Initial and terminal contact", "Right and left stance"], 0], [4, 0, "The stance phase occupies approximately:", ["38%", "50%", "62%", "75%"], 2], [4, 0, "The swing phase occupies approximately:", ["25%", "38%", "62%", "75%"], 1], [4, 0, "The stance phase corresponds to the period between:", ["Heel strike and toe-off of the same foot", "Toe-off and heel strike of the opposite foot", "Two toe-offs", "Two mid-stance events"], 0], [4, 0, "The swing phase begins with:", ["Toe-off", "Heel strike", "Mid stance", "Loading response"], 0], [4, 0, "The swing phase ends with:", ["Heel contact of the same foot", "Toe-off of the opposite foot", "Mid stance", "Terminal stance"], 0], [4, 0, "A stride is synonymous with:", ["A gait cycle", "A single step", "A stance phase", "A swing phase"], 0], [4, 0, "A stride is the sequence of events between:", ["Successive heel contacts of the same foot", "Heel contacts of opposite feet", "Two toe-offs of opposite feet", "Two mid-swing events"], 0], [4, 0, "Stance is the period when the limb is:", ["In contact with the ground", "Off the ground", "Moving forward in the air", "Not bearing weight at all"], 0], [4, 0, "Swing begins when:", ["The foot comes off the ground", "The heel contacts the ground", "The foot reaches mid stance", "The opposite foot lifts"], 0], [4, 0, "Events on the opposite limb are offset by approximately:", ["25%", "38%", "50%", "62%"], 2], [4, 0, "Contralateral initial contact occurs at approximately:", ["25% of the cycle", "38% of the cycle", "50% of the cycle", "100% of the cycle"], 2], [4, 0, "When one limb is in swing, the other limb is generally in:", ["Stance", "Swing", "Toe-off only", "Initial contact only"], 0], [4, 0, "The gait cycle (stride) consists of:", ["Right step + left step", "Right stance only", "Left swing only", "Two right steps"], 0], [4, 0, "Ipsilateral refers to:", ["The same side", "The opposite side", "Both sides", "Neither side"], 0], [4, 0, "Contralateral refers to:", ["The same side", "The opposite side", "The upper limb only", "The lower limb only"], 1], [4, 1, "How many functional phases are included in stance?", ["Three", "Four", "Five", "Six"], 2], [4, 1, "How many functional phases are included in swing?", ["Two", "Three", "Four", "Five"], 1], [4, 1, "Which is the first phase of the gait cycle?", ["Initial contact", "Loading response", "Mid stance", "Pre-swing"], 0], [4, 1, "Initial contact occupies:", ["0–2%", "2–12%", "12–31%", "31–50%"], 0], [4, 1, "Loading response occupies:", ["0–2%", "2–12%", "12–31%", "50–62%"], 1], [4, 1, "Mid stance occupies:", ["2–12%", "12–31%", "31–50%", "62–75%"], 1], [4, 1, "Terminal stance occupies:", ["12–31%", "31–50%", "50–62%", "75–87%"], 1], [4, 1, "Pre-swing occupies:", ["31–50%", "50–62%", "62–75%", "87–100%"], 1], [4, 1, "Initial swing occupies:", ["50–62%", "62–75%", "75–87%", "87–100%"], 1], [4, 1, "Mid swing occupies:", ["62–75%", "75–87%", "87–100%", "31–50%"], 1], [4, 1, "Terminal swing occupies:", ["50–62%", "62–75%", "75–87%", "87–100%"], 3], [4, 1, "Which phase occupies 0–2% of the gait cycle?", ["Initial contact", "Loading response", "Mid stance", "Terminal stance"], 0], [4, 1, "Which phase occupies 2–12% of the gait cycle?", ["Initial contact", "Loading response", "Pre-swing", "Initial swing"], 1], [4, 1, "Which phase occupies 12–31% of the gait cycle?", ["Mid stance", "Terminal stance", "Mid swing", "Terminal swing"], 0], [4, 1, "Which phase occupies 31–50% of the gait cycle?", ["Loading response", "Terminal stance", "Pre-swing", "Initial swing"], 1], [4, 1, "Which phase occupies 50–62% of the gait cycle?", ["Pre-swing", "Initial swing", "Mid swing", "Terminal swing"], 0], [4, 1, "Which phase occupies 62–75% of the gait cycle?", ["Pre-swing", "Initial swing", "Mid swing", "Terminal swing"], 1], [4, 1, "Which phase occupies 75–87% of the gait cycle?", ["Initial swing", "Mid swing", "Terminal swing", "Mid stance"], 1], [4, 1, "Which phase occupies 87–100% of the gait cycle?", ["Mid swing", "Terminal swing", "Pre-swing", "Loading response"], 1], [4, 1, "Weight acceptance includes:", ["Initial contact and loading response", "Mid stance and terminal stance", "Initial, mid, and terminal swing", "Pre-swing only"], 0], [4, 1, "Single limb support includes:", ["Mid stance and terminal stance", "Initial contact and loading response", "Initial swing and mid swing", "Pre-swing only"], 0], [4, 1, "Limb advancement includes:", ["Pre-swing and the three swing phases", "Initial contact only", "Loading response only", "Mid stance only"], 0], [4, 1, "Initial double stance occurs during:", ["Initial contact and loading response", "Mid stance", "Mid swing", "Terminal swing"], 0], [4, 1, "Terminal double stance occurs during:", ["Pre-swing", "Mid stance", "Initial swing", "Terminal swing"], 0], [4, 1, "During single stance, the opposite limb is in:", ["Swing", "Stance", "Double support", "Initial contact only"], 0], [4, 2, "Stance stability is a characteristic associated with:", ["Stance phase", "Swing phase only", "Toe-off only", "Initial swing only"], 0], [4, 2, "Toe clearance is important during:", ["Swing phase", "Stance phase only", "Double stance only", "Initial contact only"], 0], [4, 2, "Toe clearance helps prevent:", ["The foot catching the ground", "Heel contact", "Forward progression", "Muscle activation"], 0], [4, 2, "Pre-positioning of the foot occurs during:", ["Swing", "Stance only", "Double stance only", "Initial contact only"], 0], [4, 2, "Pre-positioning prepares the foot for:", ["Initial contact", "Toe-off of the same cycle", "Mid stance", "Loading response of the opposite foot"], 0], [4, 2, "Sufficient step length is one of the characteristics related to:", ["Effective gait", "Static standing only", "Upper-limb movement only", "Respiration"], 0], [4, 2, "Mechanical efficiency is related to:", ["Efficient use of mechanical work during gait", "Blood glucose only", "Vision only", "Hearing"], 0], [4, 2, "Metabolic efficiency is related to:", ["Energy cost of movement", "Joint color", "Foot shape only", "Body temperature"], 0], [4, 2, "Maintaining stance stability helps:", ["Support the body during walking", "Prevent all movement", "Eliminate swing", "Stop forward progression"], 0], [4, 2, "Normal gait requires:", ["Toe clearance, foot pre-positioning, and sufficient step length", "No foot contact", "No stance phase", "No limb advancement"], 0]]};
 var SECS=45, ROOMS=DATA.rooms;
-var teams=[], pool=[], ti=0, ri=0, qi=0, left=SECS, tick=null, locked=false, cur=null;
+var me={name:"",team:""}, st=null, pool=[], gid="", ri=0, qi=0, left=SECS, tick=null, locked=false, cur=null, backTo="lobby";
+var db=null, canWrite=false, dbRes={}, dbTeams={}, manual={}, localTeams=[], lastResult=null;
 var $=function(i){return document.getElementById(i)};
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function show(id){["lobby","intro","play","between","final"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function show(id){["lobby","intro","play","between","final","rank"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function h(s){var x=5381;for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return (x>>>0).toString(36)}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 
+/* ---------- lobby / teams ---------- */
+function allTeams(){
+  var m={};
+  localTeams.concat(Object.keys(dbTeams).map(function(k){return dbTeams[k]})).forEach(function(n){m[n.toLowerCase()]=n});
+  return Object.keys(m).map(function(k){return m[k]});
+}
 function renderTeams(){
-  $("teamList").innerHTML=teams.map(function(t){return "<li>👥 "+esc(t.name)+"</li>"}).join("");
-  $("startBtn").disabled=teams.length===0;
-  $("teamHint").textContent=teams.length?teams.length+" team(s) ready.":"Add at least one team to start.";
+  $("teamList").innerHTML="";
+  allTeams().forEach(function(n){
+    var li=document.createElement("li");
+    if(n.toLowerCase()===me.team.toLowerCase())li.className="me";
+    var s=document.createElement("span");s.textContent="👥 "+n;li.appendChild(s);
+    var b=document.createElement("button");b.textContent=n.toLowerCase()===me.team.toLowerCase()?"Joined ✓":"Join";
+    b.onclick=function(){me.team=n;$("tname").value=n;renderTeams();check()};
+    li.appendChild(b);$("teamList").appendChild(li);
+  });
+  check();
 }
-function addTeam(){
+function check(){
+  me.name=$("pname").value.trim();
+  $("startBtn").disabled=!(me.name&&me.team);
+}
+function createTeam(){
   var v=$("tname").value.trim();if(!v)return;
-  teams.push({name:v});$("tname").value="";renderTeams();$("tname").focus();
+  me.team=v;
+  if(!allTeams().some(function(n){return n.toLowerCase()===v.toLowerCase()})){
+    localTeams.push(v);
+    if(db&&canWrite){db.collection("teams").doc("t"+h(v.toLowerCase())).set({name:v}).catch(function(){})}
+  }
+  renderTeams();
 }
-$("addTeam").onclick=addTeam;
-$("tname").onkeydown=function(e){if(e.key==="Enter")addTeam()};
+$("addTeam").onclick=createTeam;
+$("tname").onkeydown=function(e){if(e.key==="Enter")createTeam()};
+$("pname").oninput=check;
 
+/* ---------- questions ---------- */
 function buildPool(){
-  var n=parseInt($("perRoom").value,10);
-  pool=ROOMS.map(function(r,idx){
+  var n=parseInt($("perRoom").value,10),code=($("gcode").value.trim()||"BIO2").toUpperCase();
+  gid=code+"-"+(n===999?"ALL":n);
+  var r=rng(parseInt(h(gid),36));
+  pool=ROOMS.map(function(rm,idx){
     var all=DATA.qs.filter(function(q){return q[0]===idx});
-    // balance across sub-topics: round-robin over shuffled sub-topic lists
-    var by=r.subs.map(function(_,s){return shuffle(all.filter(function(q){return q[1]===s}))});
+    var by=rm.subs.map(function(_,s){return shuf(all.filter(function(q){return q[1]===s}),r)});
     var out=[],k=0;
-    while(out.length<Math.min(n,all.length)){
-      var l=by[k%by.length];if(l.length)out.push(l.shift());k++;
-    }
-    return shuffle(out).map(function(q){
-      var correct=q[3][q[4]];
-      return {q:q[2],c:correct,o:shuffle(q[3]),sub:r.subs[q[1]]};
-    });
+    while(out.length<Math.min(n,all.length)){var l=by[k%by.length];if(l.length)out.push(l.shift());k++}
+    return shuf(out,r).map(function(q){return {q:q[2],c:q[3][q[4]],o:shuf(q[3],Math.random),sub:rm.subs[q[1]]}});
   });
 }
 function startGame(){
-  teams.forEach(function(t){t.score=0;t.correct=0;t.time=0;t.rooms=[];t.res=[]});
-  buildPool();ti=0;ri=0;intro();
+  createTeamIfNeeded();
+  st={score:0,correct:0,time:0,rooms:[]};buildPool();ri=0;intro();
 }
+function createTeamIfNeeded(){if(me.team&&!allTeams().some(function(n){return n.toLowerCase()===me.team.toLowerCase()}))createTeam()}
 function intro(){
   var r=ROOMS[ri];
-  $("iTeam").textContent="👥 "+teams[ti].name+" · Room "+(ri+1)+" of "+ROOMS.length;
+  $("iTeam").textContent="👥 "+me.team+" · "+me.name+" · Room "+(ri+1)+" of "+ROOMS.length;
   $("iTitle").textContent=r.name;
   $("iSubs").innerHTML=r.subs.map(function(s){return "<li>• "+esc(s)+"</li>"}).join("");
   $("iCount").textContent=pool[ri].length+" locked doors · 45 seconds each";
   show("intro");
 }
-$("enterBtn").onclick=function(){qi=0;teams[ti].rooms[ri]={c:0,n:pool[ri].length};teams[ti].res=[];show("play");loadQ()};
+$("enterBtn").onclick=function(){qi=0;st.rooms[ri]={c:0,n:pool[ri].length};show("play");loadQ()};
 
 function renderHud(){
-  var t=teams[ti];
-  $("who").textContent="👥 "+t.name+" · Room "+(ri+1);
-  $("score").textContent="Score: "+t.score;
+  $("who").textContent="👤 "+me.name+" · "+me.team;
+  $("score").textContent="Score: "+st.score;
   $("doors").innerHTML=ROOMS.map(function(_,i){
-    var c="door",s=i+1,rm=t.rooms[i];
+    var c="door",s=i+1,rm=st.rooms[i];
     if(i<ri&&rm){var ok=rm.c/rm.n>=0.6;c+=ok?" ok":" no";s=ok?"🔓":"✖"}else if(i===ri){c+=" cur"}else{s="🔒"}
     return '<div class="'+c+'">'+s+'</div>';
   }).join("");
 }
 function loadQ(){
   cur=pool[ri][qi];locked=false;left=SECS;$("msg").textContent="";
-  $("qtag").textContent="Door "+(qi+1)+" of "+pool[ri].length+" · "+cur.sub;
+  $("qtag").textContent="Room "+(ri+1)+" · Door "+(qi+1)+" of "+pool[ri].length+" · "+cur.sub;
   $("qtext").textContent=cur.q;
   $("opts").innerHTML="";
   cur.o.forEach(function(o){
@@ -211,44 +267,107 @@ function paintClock(){
 }
 function answer(o,btn){
   if(locked)return;locked=true;clearInterval(tick);
-  var t=teams[ti],ok=o===cur.c;
-  t.time+=SECS-left;
-  if(ok){t.score+=100+Math.round(left)*2;t.correct++;t.rooms[ri].c++;btn.classList.add("ok");$("msg").textContent="🔓 Door unlocked!"}
+  var ok=o===cur.c;
+  st.time+=SECS-left;
+  if(ok){st.score+=100+Math.round(left)*2;st.correct++;st.rooms[ri].c++;btn.classList.add("ok");$("msg").textContent="🔓 Door unlocked!"}
   else{
     Array.prototype.forEach.call($("opts").children,function(b){if(b.textContent===cur.c)b.classList.add("ok")});
     if(btn)btn.classList.add("no");
     $("msg").textContent=o===null?"⏰ Time’s up! The door stays locked.":"🔒 Wrong answer. The door stays locked.";
   }
   Array.prototype.forEach.call($("opts").children,function(b){b.disabled=true});
-  $("score").textContent="Score: "+t.score;
+  $("score").textContent="Score: "+st.score;
   setTimeout(function(){qi++;if(qi<pool[ri].length){loadQ()}else{endRoom()}},1500);
 }
 function endRoom(){
-  var t=teams[ti],rm=t.rooms[ri],ok=rm.c/rm.n>=0.6;
+  var rm=st.rooms[ri],ok=rm.c/rm.n>=0.6;
   show("between");
   $("bIcon").textContent=ok?"🔓":"🔒";
   $("bTitle").textContent=ok?"Room "+(ri+1)+" cleared!":"Room "+(ri+1)+" is still locked";
-  $("bText").textContent=t.name+": "+rm.c+" of "+rm.n+" doors unlocked · total "+t.score+" points";
-  var lastRoom=ri===ROOMS.length-1,lastTeam=ti===teams.length-1;
-  $("nextBtn").textContent=!lastRoom?"Next: Room "+(ri+2):lastTeam?"Show final ranking":"Next team: "+teams[ti+1].name;
+  $("bText").textContent=rm.c+" of "+rm.n+" doors unlocked · total "+st.score+" points";
+  $("nextBtn").textContent=ri<ROOMS.length-1?"Next: Room "+(ri+2):"Finish and see my result";
 }
-$("nextBtn").onclick=function(){
-  if(ri<ROOMS.length-1){ri++;intro()}
-  else if(ti<teams.length-1){ti++;ri=0;intro()}
-  else showRank();
-};
-function showRank(){
-  var r=teams.slice().sort(function(a,b){return b.score-a.score||a.time-b.time});
-  var medals=["🥇","🥈","🥉"];
-  $("rank").innerHTML=r.map(function(t,i){
-    var esc_=t.rooms.filter(function(x){return x&&x.c/x.n>=0.6}).length;
-    return "<tr><td>"+(medals[i]||i+1)+"</td><td>"+esc(t.name)+"</td><td>"+esc_+"/"+ROOMS.length+"</td><td>"+t.correct+"</td><td><b>"+t.score+"</b></td><td>"+Math.round(t.time)+"s</td></tr>";
-  }).join("");
+$("nextBtn").onclick=function(){if(ri<ROOMS.length-1){ri++;intro()}else finish()};
+
+/* ---------- result, codes, sync ---------- */
+function cleared(){return st.rooms.filter(function(x){return x&&x.c/x.n>=0.6}).length}
+function encode(r){return "BIO1:"+btoa(unescape(encodeURIComponent(JSON.stringify([r.team,r.name,r.score,r.correct,Math.round(r.time),r.cleared,r.g]))))}
+function decode(line){
+  try{
+    line=line.trim();if(line.indexOf("BIO1:")!==0)return null;
+    var a=JSON.parse(decodeURIComponent(escape(atob(line.slice(5)))));
+    if(!a||a.length<7||typeof a[2]!=="number")return null;
+    return {team:String(a[0]).slice(0,24),name:String(a[1]).slice(0,24),score:a[2],correct:a[3],time:a[4],cleared:a[5],g:String(a[6]).slice(0,20)};
+  }catch(e){return null}
+}
+function finish(){
+  var r={team:me.team,name:me.name,score:st.score,correct:st.correct,time:Math.round(st.time),cleared:cleared(),g:gid};
+  lastResult=r;
+  $("fTitle").textContent=r.cleared>=3?"Well done, "+me.name+"!":"Result for "+me.name;
+  $("fText").textContent="Team "+me.team+" · "+r.cleared+" of "+ROOMS.length+" rooms escaped · "+r.correct+" correct · "+r.score+" points · "+r.time+"s";
+  var code=encode(r);$("fCode").value=code;
+  $("waBtn").href="https://wa.me/?text="+encodeURIComponent("BIOMOTION RUSH result: "+code);
+  manual[h((r.team+"|"+r.name+"|"+r.g).toLowerCase())]=r;
+  $("fSync").textContent="";
+  if(db&&canWrite){
+    db.collection("results").doc("r"+h((r.team+"|"+r.name+"|"+r.g).toLowerCase())).set(r)
+      .then(function(){$("fSync").textContent="✅ Your result was sent to the live ranking."})
+      .catch(function(){$("fSync").textContent="⚠️ Live sync failed. Send your result code instead."});
+  }else{$("fSync").textContent="ℹ️ Live sync isn’t available for you here. Send your result code to your team leader."}
   show("final");
 }
+$("copyBtn").onclick=function(){
+  var t=$("fCode");t.select();
+  try{navigator.clipboard.writeText(t.value).catch(function(){document.execCommand("copy")})}catch(e){try{document.execCommand("copy")}catch(_){}}
+  $("copyBtn").textContent="Copied ✓";
+};
+
+/* ---------- ranking ---------- */
+function entries(){
+  var m={};
+  Object.keys(dbRes).forEach(function(k){var r=dbRes[k];m[h((r.team+"|"+r.name+"|"+r.g).toLowerCase())]=r});
+  Object.keys(manual).forEach(function(k){m[k]=manual[k]});
+  return Object.keys(m).map(function(k){return m[k]});
+}
+function cmp(a,b){return b.score-a.score||a.time-b.time}
+function renderRank(){
+  var all=entries(),gs={};
+  all.forEach(function(r){gs[r.g]=1});
+  var keys=Object.keys(gs),sel=$("gsel").value;
+  if(!sel||!gs[sel])sel=gs[gid]?gid:(keys[0]||"");
+  $("gsel").innerHTML=keys.map(function(k){return '<option value="'+esc(k)+'"'+(k===sel?" selected":"")+'>'+esc(k)+'</option>'}).join("");
+  var rs=all.filter(function(r){return r.g===sel}).sort(cmp),M=["🥇","🥈","🥉"];
+  $("pRank").innerHTML=rs.map(function(r,i){return "<tr><td>"+(M[i]||i+1)+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.team)+"</td><td>"+r.cleared+"/"+ROOMS.length+"</td><td><b>"+r.score+"</b></td><td>"+r.time+"s</td></tr>"}).join("")||'<tr><td colspan="6">No results yet.</td></tr>';
+  var tm={};
+  rs.forEach(function(r){var k=r.team.toLowerCase();(tm[k]=tm[k]||{team:r.team,n:0,s:0,t:0});tm[k].n++;tm[k].s+=r.score;tm[k].t+=r.time});
+  var ts=Object.keys(tm).map(function(k){var o=tm[k];return {team:o.team,n:o.n,score:Math.round(o.s/o.n),time:Math.round(o.t/o.n)}}).sort(cmp);
+  $("tRank").innerHTML=ts.map(function(t,i){return "<tr><td>"+(M[i]||i+1)+"</td><td>"+esc(t.team)+"</td><td>"+t.n+"</td><td><b>"+t.score+"</b></td><td>"+t.time+"s</td></tr>"}).join("")||'<tr><td colspan="5">No results yet.</td></tr>';
+  $("rSrc").textContent=db&&canWrite?"Live ranking is on: results from all phones appear here automatically.":"Live sync isn’t available here. Paste result codes below to build the ranking.";
+}
+$("gsel").onchange=renderRank;
+$("addCodes").onclick=function(){
+  $("paste").value.split(/\n+/).forEach(function(l){
+    var m=l.match(/BIO1:[A-Za-z0-9+\/=]+/);var r=m&&decode(m[0]);
+    if(r)manual[h((r.team+"|"+r.name+"|"+r.g).toLowerCase())]=r;
+  });
+  $("paste").value="";renderRank();
+};
+function openRank(from){backTo=from;renderRank();show("rank")}
+$("toRank").onclick=function(){openRank("lobby")};
+$("fRank").onclick=function(){openRank("final")};
+$("rBack").onclick=function(){show(backTo)};
 $("startBtn").onclick=startGame;
-$("again").onclick=startGame;
-$("reset").onclick=function(){teams=[];renderTeams();show("lobby")};
+
+/* ---------- optional live sync ---------- */
+(async function(){
+  try{
+    var d=await claude.use("db");if(!d)return;
+    var cw=null;try{var u=await claude.use("user");cw=u?await u.can("data.write"):null}catch(e){}
+    db=d;canWrite=cw!==false;
+    db.collection("teams").onSnapshot(function(s){dbTeams={};s.docs.forEach(function(x){var v=x.data();if(v&&typeof v.name==="string")dbTeams[x.id]=v.name.slice(0,24)});renderTeams()},function(){});
+    db.collection("results").onSnapshot(function(s){dbRes={};s.docs.forEach(function(x){var v=x.data();if(v&&typeof v.score==="number")dbRes[x.id]={team:String(v.team).slice(0,24),name:String(v.name).slice(0,24),score:v.score,correct:v.correct|0,time:v.time|0,cleared:v.cleared|0,g:String(v.g).slice(0,20)}});if(!$("rank").classList.contains("hide"))renderRank()},function(){});
+  }catch(e){}
+})();
 renderTeams();
 </script>
 </body>
